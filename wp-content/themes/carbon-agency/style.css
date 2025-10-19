@@ -1,0 +1,315 @@
+/*
+
+Theme Name: Carbon Agency
+
+Author: Kantipur Themes
+
+Author URI: https://www.kantipurthemes.com/
+
+Theme URI: https://www.kantipurthemes.com/carbon-agency
+
+Description: Carbon Agency is a Full Site Editing Business WordPress theme. This theme is designed specifically for businesses in Business Consulting, IT Solutions, Creative Agencies, Financial Advisory, Transport & Logistics, and many more. This theme provides a professional and modern look, making it an ideal choice for Multipurpose businesses seeking an online presence.
+
+Tags: full-site-editing, editor-style, block-styles, block-patterns
+
+Text Domain: carbon-agency
+
+Requires at least: 6.3
+
+Requires PHP: 7.4
+
+Tested up to: 6.8
+
+Version: 1.0.0
+
+
+
+License: GNU General Public License v2 or later
+
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+*/
+
+
+
+/* Styles intended only for the front.*/
+
+html {
+
+	scroll-behavior: smooth;
+
+}
+
+
+
+ul{
+
+	  direction: rtl;
+
+}
+
+
+
+
+
+
+
+
+
+@media screen and (prefers-reduced-motion: reduce) {
+
+
+
+	html {
+
+		scroll-behavior: auto;
+
+	}
+
+}
+
+
+
+body {
+
+	-moz-osx-font-smoothing: grayscale;
+
+	-webkit-font-smoothing: antialiased;
+
+}
+
+
+
+
+
+.wrapper-faq-whatsapp {
+
+	display: flex;
+
+	justify-content: center;
+
+	align-items: center;
+
+	padding: 20px;
+
+	box-sizing: border-box;
+
+}
+
+
+
+.wrapper-faq-whatsapp .message-box {
+
+	background: linear-gradient(135deg, #4CAF50, #45a049);
+
+	color: white;
+
+	padding: 15px 25px;
+
+	border-radius: 25px;
+
+	box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+
+	text-align: center;
+
+	font-size: 16px;
+
+	font-weight: 500;
+
+	max-width: 400px;
+
+	width: 100%;
+
+	margin: 10px;
+
+	position: relative;
+
+	overflow: hidden;
+
+	text-decoration: none;
+
+	display: inline-block;
+
+	transition: all 0.3s ease;
+
+	cursor: pointer;
+
+}
+
+
+
+.wrapper-faq-whatsapp .message-box:hover {
+
+	transform: translateY(-2px);
+
+	box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+
+	text-decoration: none;
+
+	color: white;
+
+}
+
+
+
+.wrapper-faq-whatsapp .message-box:active {
+
+	transform: translateY(0);
+
+}
+
+
+
+.wrapper-faq-whatsapp .message-box:visited {
+
+	color: white;
+
+}
+
+
+
+.wrapper-faq-whatsapp .message-box::before {
+
+	content: '';
+
+	position: absolute;
+
+	top: -50%;
+
+	left: -50%;
+
+	width: 200%;
+
+	height: 200%;
+
+	background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+
+	animation: shine 3s ease-in-out infinite;
+
+}
+
+
+
+.wrapper-faq-whatsapp > p {
+	display: none !important;
+}
+
+
+
+
+
+@keyframes shine {
+
+	0% {
+
+		transform: rotate(0deg);
+
+	}
+
+	100% {
+
+		transform: rotate(360deg);
+
+	}
+
+}
+
+
+
+.wrapper-faq-whatsapp .message-text {
+
+	position: relative;
+
+	z-index: 1;
+
+}
+
+p{
+	direction: rtl !important;
+}
+
+h1,h2,h3,h4{
+	direction: rtl !important;
+}
+
+#how-to-use{
+	max-width: unset !important;
+}
+
+/* Responsive design */
+
+@media (max-width: 480px) {
+
+	.wrapper-faq-whatsapp {
+
+		padding: 10px;
+
+	}
+
+
+
+	.wrapper-faq-whatsapp .message-box {
+
+		font-size: 14px;
+
+		padding: 12px 20px;
+
+		margin: 5px;
+
+		max-width: 100%;
+
+	}
+
+	.how-to-use-wrapper{
+		padding: 1rem;
+	}
+
+	#how-to-use h2{
+		text-align: center;
+	}
+
+	.card-to-card{
+		padding: 0 !important;
+	}
+}
+
+
+
+/* Focus state for accessibility */
+
+.wrapper-faq-whatsapp .message-box:focus {
+
+	outline: none;
+
+	box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4), 0 0 0 3px rgba(76, 175, 80, 0.2);
+
+}
+
+
+
+/* Extra small screens */
+
+@media (max-width: 320px) {
+
+	.wrapper-faq-whatsapp .message-box {
+
+		font-size: 12px;
+
+		padding: 10px 15px;
+
+	}
+
+}
+
+
+
+
+
+.ea-header{
+
+	direction: rtl;
+
+}
+
+
+

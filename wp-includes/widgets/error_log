@@ -1,0 +1,16 @@
+[20-Sep-2025 08:22:42 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Widget" not found in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php on line 17
+[08-Oct-2025 07:41:33 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Widget" not found in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php on line 17
+[09-Oct-2025 00:54:24 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Widget" not found in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php on line 17
+[11-Oct-2025 04:47:50 UTC] PHP Fatal error:  Uncaught Error: Class "WP_Widget" not found in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/doklikir/public_html/wp-includes/widgets/class-wp-widget-block.php on line 17

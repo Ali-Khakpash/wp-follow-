@@ -1,0 +1,80 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
+
+<!-- wp:group {"className":"rtl-page","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"},"style":{"spacing":{"padding":{"top":"40px","bottom":"40px","left":"20px","right":"20px"}}}} -->
+<main class="wp-block-group rtl-page" dir="rtl" style="padding:40px 20px;">
+
+  <!-- wp:image {"id":1,"sizeSlug":"large","linkDestination":"none"} -->
+  <figure class="wp-block-image size-large">
+    <img src="YOUR-IMAGE-URL-HERE" alt="بهترین آنفالو یاب اینستاگرام آنلاین" loading="lazy"/>
+  </figure>
+  <!-- /wp:image -->
+
+  <!-- wp:group {"layout":{"type":"constrained"}} -->
+  <div class="wp-block-group">
+
+    <!-- wp:heading {"level":1} -->
+    <h1>📊 داشبورد <span style="color:#e63946;">آنفالو یاب اینستاگرام</span></h1>
+    <!-- /wp:heading -->
+
+    <!-- wp:paragraph -->
+    <p>برای مشاهده آنفالوها و فالوورهای جدید، فایل خروجی اینستاگرام خود را بارگذاری کنید.</p>
+    <!-- /wp:paragraph -->
+
+    <!-- wp:html -->
+    <?php
+    if ( ! is_user_logged_in() ) {
+        echo '<p>⚠ لطفاً وارد سایت شوید تا داشبورد را ببینید.</p>';
+    } else {
+        $user_id = get_current_user_id();
+        $messages = [];
+        $results = '';
+        $has_saved = get_user_meta($user_id, 'ig_last_followers', true);
+        $has_saved = is_array($has_saved) && !empty($has_saved);
+
+        if ( isset($_POST['ig_upload_nonce'], $_POST['submit_ig_upload']) && wp_verify_nonce($_POST['ig_upload_nonce'], 'ig-upload-nonce') ) {
+            if ( ! empty($_FILES['ig_file']['name']) ) {
+                require_once(ABSPATH.'wp-admin/includes/file.php');
+                $file = wp_handle_upload($_FILES['ig_file'], ['test_form'=>false]);
+                if ( empty($file['error']) ) {
+                    $data = json_decode(file_get_contents($file['file']), true);
+                    $followers = array_map('trim', array_column($data,'value'));
+                    if (!$has_saved) {
+                        update_user_meta($user_id, 'ig_last_followers', $followers);
+                        $messages[] = '✅ اولین بار است، لیست فالوورها ذخیره شد.';
+                    } else {
+                        $prev = get_user_meta($user_id, 'ig_last_followers', true);
+                        $unf = array_diff($prev, $followers);
+                        $new = array_diff($followers, $prev);
+                        $results .= '<h3>📉 آنفالوها: '.count($unf).'</h3><ul><li>'.implode('</li><li>',$unf).'</li></ul>';
+                        $results .= '<h3>📈 فالوورهای جدید: '.count($new).'</h3><ul><li>'.implode('</li><li>',$new).'</li></ul>';
+                        update_user_meta($user_id, 'ig_last_followers', $followers);
+                    }
+                } else {
+                    $messages[] = '❌ خطا: '.$file['error'];
+                }
+            }
+        }
+
+        foreach($messages as $m){
+            echo '<p style="color:#0b8457;">'.$m.'</p>';
+        }
+        echo $results;
+    }
+    ?>
+    <!-- /wp:html -->
+
+    <!-- wp:html -->
+    <form method="post" enctype="multipart/form-data">
+      <?php wp_nonce_field('ig-upload-nonce','ig_upload_nonce'); ?>
+      <input type="file" name="ig_file" accept=".json,.zip" required/>
+      <button type="submit" name="submit_ig_upload">بارگذاری و تحلیل فایل</button>
+    </form>
+    <!-- /wp:html -->
+
+  </div>
+  <!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"site-footer"} /-->

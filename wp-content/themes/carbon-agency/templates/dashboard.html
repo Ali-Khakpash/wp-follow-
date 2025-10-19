@@ -1,0 +1,59 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
+
+<!-- wp:group {"className":"rtl-page","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"},"style":{"spacing":{"padding":{"top":"40px","bottom":"40px","left":"20px","right":"20px"}}}} -->
+<main class="wp-block-group rtl-page" dir="rtl" style="padding:40px 20px;">
+
+  <!-- wp:group {"layout":{"type":"constrained"}} -->
+  <div class="wp-block-group" style="width:100%; max-width:800px; margin:auto;">
+
+    <!-- wp:heading {"level":1,"textAlign":"center"} -->
+    <h1 style="text-align:center;">📊 داشبورد <span style="color:#e63946;">آنفالو یاب اینستاگرام</span></h1>
+    <!-- /wp:heading -->
+
+    <!-- wp:paragraph {"align":"center"} -->
+    <p style="text-align:center;">در این داشبورد می‌توانید فایل خروجی اینستاگرام خود را بارگذاری کنید و لیست <strong>آنفالوورها</strong> و <strong>فالوورهای جدید</strong> را مشاهده کنید.</p>
+    <!-- /wp:paragraph -->
+
+    <!-- wp:group {"className":"upload-box","style":{"spacing":{"padding":"30px"},"border":{"style":"dashed","width":"2px","color":"#0073aa"},"color":{"background":"#f0f8ff"}}} -->
+    <div class="wp-block-group upload-box" style="border:2px dashed #0073aa; padding:30px; border-radius:10px; text-align:center; background:#f0f8ff;">
+      <!-- wp:paragraph {"align":"center"} -->
+      <p style="text-align:center;">📥 فایل JSON یا ZIP خروجی اینستاگرام خود را انتخاب کنید:</p>
+      <!-- /wp:paragraph -->
+
+      <!-- wp:html -->
+      <form id="ig-upload-form" method="post" enctype="multipart/form-data" style="margin-top:20px;">
+        <input type="file" name="ig_file" accept=".json,.zip" required style="margin-bottom:15px;" />
+        <br>
+        <button type="submit" style="padding:10px 20px; background:#0073aa; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+          بارگذاری و تحلیل فایل
+        </button>
+      </form>
+      <!-- /wp:html -->
+    </div>
+    <!-- /wp:group -->
+
+    <!-- wp:group {"className":"results-box","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+    <div class="wp-block-group results-box" style="margin-top:40px;">
+      <!-- wp:heading {"level":2} -->
+      <h2>📈 نتایج</h2>
+      <!-- /wp:heading -->
+
+      <!-- wp:paragraph -->
+      <p>اینجا نتایج تحلیل فایل شما نمایش داده خواهد شد: تعداد فالوورها، آنفالوورها و فالوورهای جدید.</p>
+      <!-- /wp:paragraph -->
+
+      <!-- wp:html -->
+      <div id="results">
+        <!-- این بخش توسط PHP یا جاوااسکریپت پر می‌شود -->
+      </div>
+      <!-- /wp:html -->
+    </div>
+    <!-- /wp:group -->
+
+  </div>
+  <!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"site-footer"} /-->
